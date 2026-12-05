@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://b7fkum3nq2jk6"]
+
+[ext_resource type="PackedScene" uid="uid://dw2w52uhfynpm" path="res://player/player.tscn" id="1_urvl1"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_urvl1"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ers5l"]
+sky_material = SubResource("ProceduralSkyMaterial_urvl1")
+
+[sub_resource type="Environment" id="Environment_c3pkw"]
+background_mode = 2
+sky = SubResource("Sky_ers5l")
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0xm4b"]
+size = Vector3(15, 1, 15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oejri"]
+albedo_color = Color(0.5417316, 0.5868166, 0.599814, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0xm4b"]
+
+[node name="map" type="Node3D" unique_id=143343167]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=306721749]
+environment = SubResource("Environment_c3pkw")
+
+[node name="floor" type="StaticBody3D" parent="." unique_id=242304416]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=1324440269]
+shape = SubResource("BoxShape3D_0xm4b")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor" unique_id=712158222]
+transform = Transform3D(15, 0, 0, 0, 1, 0, 0, 0, 15, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_oejri")
+mesh = SubResource("BoxMesh_0xm4b")
+
+[node name="player" parent="." unique_id=2103227217 instance=ExtResource("1_urvl1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5921197, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=973412714]
+transform = Transform3D(0.92743844, -0.00029934765, -0.3739758, 0.37397587, 0.0007423649, 0.9274381, -6.9798663e-12, -0.9999997, 0.00080044655, -4.033848, 7.625301, 0)
+shadow_enabled = true
